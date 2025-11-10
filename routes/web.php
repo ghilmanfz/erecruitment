@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OtpLoginController;
 use App\Http\Controllers\Candidate\JobController;
 use App\Http\Controllers\Candidate\ApplicationController;
+use App\Http\Controllers\Candidate\DashboardController;
+use App\Http\Controllers\Candidate\ProfileController;
 
 // Guest routes (belum login)
 Route::middleware('guest')->group(function () {
@@ -25,13 +27,36 @@ Route::get('/jobs/{jobListing:slug}', [JobController::class, 'show'])->name('job
 
 // Authenticated routes (kandidat)
 Route::middleware(['auth'])->group(function () {
+    // Candidate Dashboard & Profile
+    Route::prefix('candidate')->name('candidate.')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        
+        // Profile Management
+        Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+        Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::delete('/profile/photo', [ProfileController::class, 'deletePhoto'])->name('profile.photo.delete');
+        
+        // Profile photo view (private file access)
+        Route::get('/profile/{profile}/photo', function (\App\Models\CandidateProfile $profile) {
+            if (!$profile->photo_path || $profile->user_id !== auth()->id()) {
+                abort(404);
+            }
+            return \Storage::disk('private')->response($profile->photo_path);
+        })->name('profile.photo');
+        
+        // My Applications (renamed from previous routes)
+        Route::get('/applications', [DashboardController::class, 'applications'])->name('applications');
+        Route::get('/applications/{application}', [DashboardController::class, 'showApplication'])->name('application.show');
+    });
+
     // Apply job (butuh login)
     Route::get('/jobs/{jobListing:slug}/apply', [ApplicationController::class, 'create'])->name('jobs.apply');
     Route::post('/jobs/{jobListing:slug}/apply', [ApplicationController::class, 'store'])->name('jobs.apply.submit');
 
-    // My applications
-    Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
-    Route::get('/applications/{application}', [ApplicationController::class, 'show'])->name('applications.show');
+    // OLD ROUTES - Redirect to new candidate routes for consistency
+    Route::get('/applications', fn() => redirect()->route('candidate.applications'))->name('applications.index');
+    Route::get('/applications/{application}', fn($application) => redirect()->route('candidate.application.show', $application))->name('applications.show');
     Route::post('/applications/{application}/withdraw', [ApplicationController::class, 'withdraw'])->name('applications.withdraw');
     
     // Download CV file
