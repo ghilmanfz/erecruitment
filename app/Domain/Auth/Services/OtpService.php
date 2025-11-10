@@ -134,6 +134,13 @@ class OtpService
         
         // Send notification (akan dikirim via Email + WhatsApp channel jika configured)
         $user->notify(new OtpCodeNotification($code));
+        
+        // DEVELOPMENT MODE: Tampilkan OTP di browser jika MAIL_MAILER=log
+        if (config('mail.default') === 'log') {
+            session()->flash('dev_otp', $code);
+            session()->flash('dev_otp_email', $email);
+            \Log::info("🔐 [DEV MODE] OTP Code for {$email}: {$code}");
+        }
     }
     
     /**

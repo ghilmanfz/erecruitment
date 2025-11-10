@@ -120,7 +120,7 @@ class ApplicationController extends Controller
             // TODO: Send notification to HR
             // event(new ApplicationSubmitted($application));
 
-            return redirect()->route('applications.show', $application)
+            return redirect()->route('candidate.application.show', $application)
                 ->with('success', 'Lamaran berhasil dikirim! Kami akan menghubungi Anda segera.');
 
         } catch (\Exception $e) {
@@ -131,8 +131,15 @@ class ApplicationController extends Controller
                 Storage::disk('private')->delete($path);
             }
 
+            // Log the error for debugging
+            \Log::error('Application submission failed: ' . $e->getMessage(), [
+                'user_id' => auth()->id(),
+                'job_listing_id' => $jobListing->id,
+                'exception' => $e,
+            ]);
+
             return back()->withInput()
-                ->with('error', 'Gagal mengirim lamaran. Silakan coba lagi.');
+                ->with('error', 'Gagal mengirim lamaran: ' . $e->getMessage());
         }
     }
 

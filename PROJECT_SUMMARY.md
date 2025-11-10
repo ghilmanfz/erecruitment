@@ -1,8 +1,8 @@
 # 📊 Project Summary - E-Recruitment System PT A
 
-**Date:** 2025-11-10  
-**Version:** 1.0.0  
-**Status:** ✅ Production Ready
+**Date:** 2025-11-11 (Updated)  
+**Version:** 1.1.0  
+**Status:** ✅ Production Ready (with Candidate Profile & Dashboard)
 
 ---
 
@@ -10,10 +10,12 @@
 
 **E-Recruitment System** adalah Applicant Tracking System (ATS) modern untuk PT A dengan fitur:
 - Passwordless authentication (OTP via email)
+- **Candidate profile & dashboard system** (NEW!)
+- **Application tracking dengan timeline** (NEW!)
 - Job listing & application management
 - Admin panel lengkap (Filament v4)
 - Email notifications (async via queue)
-- Secure file storage (private CVs)
+- Secure file storage (private CVs & profile photos)
 
 **Built with:**
 - Laravel 12.37.0
@@ -30,10 +32,38 @@
 - [x] **OTP Login** (passwordless, HMAC-SHA256 hashed)
 - [x] **Rate Limiting** (3/5min per email, 10/10min per IP)
 - [x] **Auto-create User** on first login
+- [x] **Auto-create Candidate Profile** on first login (NEW!)
+- [x] **Auto-redirect to Dashboard** after OTP verification (NEW!)
 - [x] **Session-based** authentication after OTP verified
 - [x] **Role-based** access (admin/candidate)
 
-### **2. Job Management (Public & Candidate)** ✅
+### **2. Candidate Profile Management** ✅ NEW!
+- [x] **Personal Information** (phone, DOB, gender, address, city, province, postal code, bio)
+- [x] **Profile Photo Upload** (JPEG/PNG max 2MB, private storage)
+- [x] **Education Details** (level, institution, major, GPA, graduation year)
+- [x] **Work Experience** (dynamic array: company, position, dates, description)
+- [x] **Skills Management** (dynamic tags, add/remove)
+- [x] **Languages** (with proficiency levels: Basic, Intermediate, Fluent, Native)
+- [x] **Social Media Links** (LinkedIn, Portfolio/Website)
+- [x] **Profile Completion** (auto-calculated 0-100%, 10 required fields)
+- [x] **Auto-calculations** (total experience months, completion percentage)
+- [x] **Validation Rules** (phone regex, postal code 5-digit, GPA 0-4, URL validation)
+
+### **3. Candidate Dashboard & Tracking** ✅ NEW!
+- [x] **Dashboard Overview** (welcome screen, statistics cards)
+- [x] **Application Statistics** (Total, Pending, In Review, Accepted, Rejected)
+- [x] **Recent Applications** (list dengan pagination, status badges)
+- [x] **Upcoming Interviews** (timeline dengan scheduled_at, location)
+- [x] **Profile Completion Widget** (progress bar, CTA to complete)
+- [x] **Quick Actions Menu** (Edit Profile, Search Jobs, View Applications)
+- [x] **Applications List** (filter by status: 7 status types)
+- [x] **Application Detail** (job info, timeline, screening answers, CV download)
+- [x] **Interview Timeline** (scheduled, completed, cancelled status)
+- [x] **Admin Notes** (visible jika visible_to_candidate enabled)
+- [x] **Status Color Coding** (7 badge colors: yellow, blue, purple, teal, green, red, gray)
+- [x] **Authorization Checks** (users can only view own data)
+
+### **4. Job Management (Public & Candidate)** ✅
 - [x] **Browse Jobs** (public access, grid layout)
 - [x] **Job Detail** (Markdown description, salary range, location)
 - [x] **Apply Job** (CV upload, cover letter, screening questions)

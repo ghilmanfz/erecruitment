@@ -100,9 +100,14 @@ class OtpLoginController extends Controller
             ]
         );
 
+        // Create candidate profile if not exists
+        $user->candidateProfile()->firstOrCreate([
+            'user_id' => $user->id,
+        ]);
+
         Auth::login($user, true); // remember = true
 
-        return redirect()->intended('/jobs')
+        return redirect()->intended(route('candidate.dashboard'))
             ->with('success', 'Login berhasil! Selamat datang.');
     }
 

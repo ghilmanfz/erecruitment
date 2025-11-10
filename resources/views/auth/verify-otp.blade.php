@@ -24,6 +24,22 @@
                 </p>
             </div>
 
+            <!-- DEV MODE: Show OTP Code -->
+            @if(session('dev_otp'))
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-800 px-4 py-3 rounded mb-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-medium">🔓 DEV MODE - Kode OTP Anda:</p>
+                            <p class="text-3xl font-bold mt-2 tracking-widest">{{ session('dev_otp') }}</p>
+                            <p class="text-xs mt-2 opacity-75">Email: {{ session('dev_otp_email') }}</p>
+                        </div>
+                    </div>
+                    <p class="text-xs mt-3 border-t border-yellow-200 pt-2">
+                        ⚠️ Kode ini muncul karena MAIL_MAILER=log. Di production, kode akan dikirim via email.
+                    </p>
+                </div>
+            @endif
+
             <!-- Success Message -->
             @if(session('success'))
                 <div class="bg-green-50 border-l-4 border-green-500 text-green-700 px-4 py-3 rounded mb-6">
